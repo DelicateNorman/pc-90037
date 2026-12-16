@@ -1,0 +1,27 @@
+$ python3 -B meridian.py
+samples 120 max speed error 5.43255e-24
+no slack, Gram overshoot/f^8: ['0.0035220542', '0.0035256528', '0.0035259179']
+PASS
+
+$ python3 -ISB tube.py
+turns 1 boundary samples 960 relative degrees 0,0; wrong orientation 2,-2
+turns 2 boundary samples 2160 relative degrees 0,0; wrong orientation 2,-2
+turns 5 boundary samples 7680 relative degrees 0,0; wrong orientation 2,-2
+turns 10 boundary samples 23280 relative degrees 0,0; wrong orientation 2,-2
+turns 17 boundary samples 58560 relative degrees 0,0; wrong orientation 2,-2
+PASS
+
+$ python3 -B patch.py
+Gram checks 128 max axial error 2.34364e-29 min normalized slack 3.749973 D=0 violations 42
+PASS
+
+$ python3 -B rays.py
+degrees .0001 scaled excess 4.30258252e-8 reversed -4.30562869e-8
+degrees 1 scaled excess 0.0415986994 reversed -0.0446660618
+degrees 25 scaled excess 4.36485663 reversed -6.56316019
+degrees 59.99 scaled excess 11.0728799 reversed -25.0680435
+degrees 60 scaled excess 16.0 reversed -40.0
+degrees 90 scaled excess 12.3316151 reversed -52.3316151
+degrees 119.99 scaled excess 0.00523956019 reversed -56.0004025
+degrees 120 scaled excess 0.0766613486 reversed -52.1566613
+PASS
